@@ -1,0 +1,314 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:#090909;
+overflow:hidden;
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+/* ดาว */
+
+#stars{
+
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+
+background-image:
+radial-gradient(white 1px,transparent 1px);
+
+background-size:40px 40px;
+
+opacity:.2;
+
+animation:stars 20s linear infinite;
+
+}
+
+@keyframes stars{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(40px);
+
+}
+
+}
+
+/* การ์ด */
+
+.card{
+
+width:360px;
+
+padding:45px;
+
+background:white;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 0 40px rgba(255,0,100,.3);
+
+transition:1s;
+
+z-index:5;
+
+}
+
+.heart{
+
+font-size:60px;
+
+animation:beat .8s infinite;
+
+}
+
+@keyframes beat{
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+.card h1{
+
+margin:15px 0;
+
+color:#ff3d77;
+
+}
+
+.card p{
+
+color:#666;
+
+margin-bottom:25px;
+
+}
+
+button{
+
+padding:15px 35px;
+
+border:none;
+
+background:#ff3d77;
+
+color:white;
+
+border-radius:50px;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+/* หน้าหัวใจ */
+
+#loveScene{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+background:#090909;
+
+}
+
+#heartCanvas{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+}
+
+.textBox{
+
+position:relative;
+
+z-index:5;
+
+color:white;
+
+text-align:center;
+
+opacity:0;
+
+transition:2s;
+
+}
+
+.textBox h1{
+
+font-size:50px;
+
+margin-bottom:20px;
+
+}
+
+.textBox p{
+
+font-size:23px;
+
+max-width:700px;
+
+line-height:40px;
+
+}
+/* ---------- หัวใจลอย ---------- */
+
+.floating-heart{
+
+    position:fixed;
+
+    font-size:22px;
+
+    animation:floatUp linear forwards;
+
+    opacity:.8;
+
+    pointer-events:none;
+
+}
+
+@keyframes floatUp{
+
+    from{
+
+        transform:translateY(0) scale(.5);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh) scale(1.4);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ---------- ดาวกระพริบ ---------- */
+
+.star{
+
+    position:fixed;
+
+    width:2px;
+
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:blink 2s infinite alternate;
+
+}
+
+@keyframes blink{
+
+    from{
+
+        opacity:.2;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+/* ========================= */
+
+#loading{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+background:#090909;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:999;
+
+}
+
+#loadingText{
+
+color:#00ff88;
+
+font-size:24px;
+
+font-family:Consolas,monospace;
+
+line-height:45px;
+
+text-shadow:0 0 10px #00ff88;
+
+}
